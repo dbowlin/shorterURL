@@ -1,0 +1,22 @@
+{
+  "name": "shorterurl",
+  "version": "1.0.0",
+  "description": "Minimalist, self-hosted URL shortener built from scratch with Node.js, TypeScript, and SQLite.",
+  "private": true,
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "dev": "tsc --watch & node --watch --env-file-if-exists=.env dist/server.js",
+    "hash-password": "node dist/scripts/hash-password.js",
+    "test": "node --test dist/tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

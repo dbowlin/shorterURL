@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ShorterURL · Admin</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Login View -->
+    <div id="login-view" class="admin-login-wrap hidden">
+      <div class="admin-login-card">
+        <h1>ShorterURL · Admin</h1>
+        <p>Sign in to manage links, run health checks, and block IPs.</p>
+        <form id="login-form">
+          <input
+            id="password-input"
+            type="password"
+            class="field-input"
+            placeholder="Admin password"
+            autocomplete="current-password"
+            required
+          />
+          <div id="login-error" class="error-banner hidden" role="alert"></div>
+          <button id="login-btn" type="submit" class="btn-primary" style="width: 100%; margin-top: 14px;">
+            Sign In
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="admin-shell hidden">
+      <header class="admin-topbar">
+        <div class="admin-title">ShorterURL <span>· Admin</span></div>
+        <div class="admin-top-actions">
+          <button id="verify-all-btn" type="button" class="btn-outline">Verify All URLs</button>
+          <button id="remove-dead-btn" type="button" class="btn-danger-outline">Remove Dead Links</button>
+          <button id="logout-btn" type="button" class="btn-outline">Sign Out</button>
+        </div>
+      </header>
+
+      <div id="status-toast" class="status-toast hidden" role="status"></div>
+
+      <section class="stats-grid" aria-label="Link statistics">
+        <div class="stat-card">
+          <div class="stat-label"><span>Total Links</span></div>
+          <div id="stat-total" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>Healthy</span><span class="stat-dot dot-green"></span></div>
+          <div id="stat-healthy" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>Broken / Dead</span><span class="stat-dot dot-red"></span></div>
+          <div id="stat-dead" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><span>Blocked IPs</span></div>
+          <div id="stat-blocked" class="stat-value">0</div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-toolbar">
+          <div class="tabs" role="tablist">
+            <button id="tab-links" type="button" class="tab-btn active" role="tab" aria-selected="true">Links</button>
+            <button id="tab-blocked" type="button" class="tab-btn" role="tab" aria-selected="false">Blocked IPs</button>
+          </div>
+          <div class="toolbar-filters">
+            <input id="search-input" type="search" class="search-input" placeholder="Search links, URLs, or IPs..." />
+            <select id="status-filter" class="filter-select" aria-label="Filter by health status">
+              <option value="all">All statuses</option>
+              <option value="healthy">Healthy</option>
+              <option value="dead">Broken / Dead</option>
+              <option value="unchecked">Unchecked</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Links Tab -->
+        <div id="links-panel" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Short Code</th>
+                <th>Target URL</th>
+                <th>Creator IP</th>
+                <th>Clicks</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="links-tbody"></tbody>
+          </table>
+          <div id="links-empty" class="empty-state hidden">No links match your filter.</div>
+        </div>
+
+        <!-- Blocked IPs Tab -->
+        <div id="blocked-panel" class="hidden">
+          <form id="block-ip-form" class="block-ip-bar">
+            <input id="block-ip-input" type="text" class="search-input" placeholder="IP address (e.g. 203.0.113.42)" required />
+            <input id="block-reason-input" type="text" class="search-input" placeholder="Optional reason" />
+            <button type="submit" class="btn-danger-outline">Block IP &amp; Delete Its Links</button>
+          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>IP Address</th>
+                  <th>Reason</th>
+                  <th>Blocked At (UTC)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="blocked-tbody"></tbody>
+            </table>
+            <div id="blocked-empty" class="empty-state hidden">No blocked IPs.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script id="admin-script"></script>
+    <script>
+      const base = window.location.pathname.replace(/\/+$/, '');
+      document.getElementById('admin-script').src = base + '/admin.js';
+    </script>
+  </body>
+</html>

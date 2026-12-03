@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShorterURL — Shorten links, effortlessly.</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="public-shell">
+      <header class="brand-header">
+        <a href="/" class="brand-mark" aria-label="ShorterURL Home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>ShorterURL</span>
+        </a>
+      </header>
+
+      <main class="hero-main">
+        <div class="hero-container">
+          <h1 class="hero-title">Shorten links, effortlessly.</h1>
+          <p class="hero-subtitle">Fast, clean, and private URL shortening.</p>
+
+          <form id="shorten-form" class="shorten-form" novalidate>
+            <div class="input-pill">
+              <input
+                id="url-input"
+                type="url"
+                name="url"
+                placeholder="https://example.com/very/long/article/path..."
+                autocomplete="off"
+                required
+                aria-label="URL to shorten"
+              />
+              <button id="shorten-btn" type="submit" class="btn-primary">Shorten</button>
+            </div>
+
+            <div class="alias-row">
+              <button id="alias-toggle" type="button" class="alias-toggle" aria-expanded="false">
+                + Optional custom alias
+              </button>
+              <div id="alias-wrap" class="alias-input-wrap hidden">
+                <span id="alias-prefix" class="alias-prefix"></span>
+                <input
+                  id="alias-input"
+                  type="text"
+                  name="alias"
+                  placeholder="custom-alias"
+                  maxlength="32"
+                  autocomplete="off"
+                  aria-label="Optional custom alias"
+                />
+              </div>
+            </div>
+          </form>
+
+          <div id="error-box" class="error-banner hidden" role="alert"></div>
+
+          <div id="result-card" class="result-card hidden" aria-live="polite">
+            <a id="result-link" class="result-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <div class="result-actions">
+              <button id="qr-btn" type="button" class="btn-outline btn-icon" title="Show QR Code" aria-label="Show QR Code">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                  <path d="M14 14h3v3h-3z" />
+                  <path d="M17 17h4v4h-4z" />
+                  <path d="M14 20h1" />
+                </svg>
+              </button>
+              <button id="copy-btn" type="button" class="btn-outline">Copy</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="qr-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <div class="modal-card">
+        <h3 id="qr-title">QR Code</h3>
+        <div id="qr-box" class="qr-box"></div>
+        <p id="qr-url" class="modal-url"></p>
+        <button id="qr-close" type="button" class="btn-outline">Close</button>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
